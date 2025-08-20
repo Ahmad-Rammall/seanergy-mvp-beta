@@ -1,0 +1,11 @@
+model FoodPreferencesDropDown {
+    id              String            @id @default(uuid()) @db.Uuid
+    name            String
+    FoodPreferences FoodPreferences[]
+}
+
+model DietPreferencesDropDown {
+    id              String            @id @default(uuid()) @db.Uuid
+    name            String
+    DietPreferences DietPreferences[]
+}

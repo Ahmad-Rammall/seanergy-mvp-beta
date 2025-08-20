@@ -1,0 +1,9 @@
+model EngagementOptions {
+  id          String   @id @default(uuid()) @db.Uuid
+  template_id String   @db.Uuid
+  slug        String
+  sort_order  Int
+  is_active   Boolean
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}

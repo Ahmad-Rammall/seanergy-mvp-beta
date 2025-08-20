@@ -1,0 +1,10 @@
+model Accounts {
+  id            String    @id @default(uuid()) @db.Uuid
+  email         String    @unique
+  password_hash String
+  is_active     Boolean
+  created_at    DateTime
+  Parties       Parties[]
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}

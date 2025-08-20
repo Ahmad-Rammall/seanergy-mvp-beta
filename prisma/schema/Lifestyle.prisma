@@ -1,0 +1,8 @@
+model Lifestyle {
+  party_id       String   @id @db.Uuid
+  smokes         Boolean
+  drinks_alcohol Boolean
+  uses_drugs     Boolean
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}

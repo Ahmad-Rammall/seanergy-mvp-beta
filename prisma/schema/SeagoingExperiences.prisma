@@ -1,0 +1,45 @@
+model SeagoingExperiences {
+  id                       String   @id @default(uuid()) @db.Uuid
+  party_id                 String   @db.Uuid
+  vessel_id                String   @db.Uuid
+  imo_number               String
+  vessel_name              String
+  rank                     String
+  certificate_no           String
+  salary_monthly           Decimal  @db.Decimal
+  currency                 String
+  embark_date              DateTime @db.Date
+  disembark_date           DateTime @db.Date
+  net_seagoing_days        Int
+  ecdis                    Boolean
+  gearless                 Boolean
+  inert_gas_system         Boolean
+  pump_type                String
+  crew_manager             String
+  technical_manager        String
+  operator                 String
+  vessel_type              String
+  vessel_comm_spec         String
+  vessel_design_spec       String
+  year_of_build            Int
+  flag_state               String
+  class_society            String
+  grt                      Decimal  @db.Decimal
+  dwt                      Decimal  @db.Decimal
+  teu                      Int
+  main_engine_maker        String
+  main_engine_model        String
+  number_of_cars           Int
+  gas_capacity             Decimal  @db.Decimal
+  crane_swl                Decimal  @db.Decimal
+  crude_oil_washing        Boolean
+  bollard_pull             Decimal  @db.Decimal
+  passenger_capacity       Int
+  propeller_type           String
+  ballast_treatment_system String
+  ballast_mgmt_method      String
+  createdAt                DateTime @default(now())
+  updatedAt                DateTime @updatedAt
+  party                    Parties  @relation(fields: [party_id], references: [id])
+  vessel                   Vessels  @relation(fields: [vessel_id], references: [id])
+}

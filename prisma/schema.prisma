@@ -1,0 +1,1587 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ----- AUTO-GENERATED BELOW. DO NOT EDIT MANUALLY -----
+model Accounts {
+  id            String    @id @default(uuid()) @db.Uuid
+  email         String    @unique
+  password_hash String
+  is_active     Boolean
+  created_at    DateTime
+  Parties       Parties[]
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+
+model AdditionalCertifications {
+  id              String        @id @default(uuid()) @db.Uuid
+  party_id        String        @db.Uuid
+  name            String
+  training_center String
+  issuing_country String
+  number          String
+  issue_date      DateTime      @db.Date
+  expiry_date     DateTime      @db.Date
+  file_id         String        @db.Uuid
+  party           Parties?      @relation(fields: [party_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  file            DocumentFiles @relation(fields: [file_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+}
+
+
+model AdditionalSkills {
+  id              String        @id @default(uuid()) @db.Uuid
+  party_id        String        @db.Uuid
+  name            String
+  training_center String
+  issuing_country String
+  number          String
+  issue_date      DateTime      @db.Date
+  expiry_date     DateTime      @db.Date
+  file_id         String        @db.Uuid
+  party           Parties?      @relation(fields: [party_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  file            DocumentFiles @relation(fields: [file_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+}
+
+
+model AdditionalTrainings {
+  id              String        @id @default(uuid()) @db.Uuid
+  party_id        String        @db.Uuid
+  name            String
+  training_center String
+  issuing_country String
+  number          String
+  issue_date      DateTime      @db.Date
+  expiry_date     DateTime      @db.Date
+  file_id         String        @db.Uuid
+  party           Parties?      @relation(fields: [party_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  file            DocumentFiles @relation(fields: [file_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+}
+
+
+enum EnumAddressesKind {
+  HOME
+  REPATRIATION
+  CURRENT
+  BRANCH
+  OTHER
+}
+
+model Addresses {
+  id          String   @id @default(uuid()) @db.Uuid
+  party_id    String   @db.Uuid
+  kind        EnumAddressesKind
+  country     String
+  city        String
+  line1       String
+  line2       String
+  postal_code String
+  google_pin  String
+  party       Parties? @relation(fields: [party_id], references: [id])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+
+model Allergies {
+  id          String   @id @default(uuid()) @db.Uuid
+  party_id    String   @db.Uuid
+  description String
+  party       Parties? @relation(fields: [party_id], references: [id])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+
+model Appraisals {
+  id           String        @id @default(uuid()) @db.Uuid
+  party_id     String        @db.Uuid
+  company_name String
+  description  String
+  issue_date   DateTime      @db.Date
+  file_id      String        @db.Uuid
+  party        Parties       @relation(fields: [party_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  file         DocumentFiles @relation(fields: [file_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+}
+
+
+model BoatLicenses {
+  id              String        @id @default(uuid()) @db.Uuid
+  party_id        String        @db.Uuid
+  issuing_country String
+  license_type    String
+  number          String
+  category_class  String
+  issue_date      DateTime      @db.Date
+  has_expiration  Boolean
+  expiry_date     DateTime      @db.Date
+  file_id         String        @db.Uuid
+  party           Parties       @relation(fields: [party_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  file            DocumentFiles @relation(fields: [file_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+}
+
+
+model CharterGuestProfiles {
+  party_id                 String   @id @default(uuid()) @db.Uuid
+  party                    Parties? @relation(fields: [party_id], references: [id])
+  previous_charters_count  Int
+  previous_destinations    String[]
+  boating_experience_level String
+  operated_vessel_before   Boolean
+  licenses_held            String[]
+  comfort_level_at_sea     String
+  chartered_before         Boolean
+  nb_previous_charters     Int
+  Onboard                  String
+  preferred_charter_style  String[]
+  privacy_social_balance   String
+  entertainment_focus      String[]
+  Accommodation            String
+  cabin_preference         String
+  bed_type_preference      String
+  ensuite_bathrooms        Boolean
+  deck_preferences         String
+  Water                    String
+  water_sports_toys        String[]
+  Culinary                 String
+  cuisine_types            String[]
+  dietary_accommodations   String[]
+  dining_style             String[]
+  alcohol_preferences      String[]
+  Wellness                 String
+  spa_treatments           Boolean
+  yoga_pilates_instructor  Boolean
+  personal_trainer         Boolean
+  wellness_retreat_style   Boolean
+  Accessibility            String
+  accessibility_needs      String[]
+  Amenities                String
+  amenities                String[]
+  createdAt                DateTime @default(now())
+  updatedAt                DateTime @updatedAt
+}
+
+
+
+enum EnumContactMethodsType {
+  MOBILE
+  WHATSAPP
+  LANDLINE
+  ACCOUNT_EMAIL
+  BACKUP_EMAIL
+  WEBSITE
+}
+
+enum EnumContactMethodsVerificationMethod {
+  SMS
+  WHATSAPP
+  EMAIL
+  NONE
+}
+
+enum EnumContactMethodsVerificationStatus {
+  NOT_APPLICABLE
+  PENDING
+  CODE_SENT
+  VERIFIED
+  EXPIRED
+  FAILED
+  REVOKED
+}
+
+model ContactMethods {
+  id                         String   @id @default(uuid()) @db.Uuid
+  party_id                   String   @db.Uuid
+  type                       EnumContactMethodsType
+  value                      String
+  is_primary                 Boolean
+  verification_method        EnumContactMethodsVerificationMethod
+  verification_status        EnumContactMethodsVerificationStatus
+  verification_sent_at       DateTime
+  verified_at                DateTime
+  verification_token_hash    String
+  verification_expires_at    DateTime
+  verification_provider_meta Json
+  party                      Parties? @relation(fields: [party_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  createdAt                  DateTime @default(now())
+  updatedAt                  DateTime @updatedAt
+}
+
+
+model Courses {
+  id                 String            @id @default(uuid()) @db.Uuid
+  educator_id        String            @db.Uuid
+  name               String
+  code               String
+  category           String
+  format             String
+  languages          String[]
+  price              Decimal           @db.Decimal
+  tax                Decimal           @db.Decimal
+  duration           String
+  start_date         DateTime
+  end_date           DateTime
+  capacity           Int
+  description        String
+  prerequisites      String
+  includes           String[]
+  excludes           String[]
+  certs_issued       String[]
+  cancel_name        String
+  cancel_description String
+  educator           EducatorProfiles? @relation(fields: [educator_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  CourseMedia        CourseMedia[]
+  createdAt          DateTime          @default(now())
+  updatedAt          DateTime          @updatedAt
+}
+
+model CourseMedia {
+  id        String   @id @default(uuid()) @db.Uuid
+  course_id String   @db.Uuid
+  kind      String
+  file_id   String   @db.Uuid
+  course    Courses  @relation(fields: [course_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+
+model CrewWelfareProfiles {
+  org_id                        String   @id @db.Uuid
+  mission_statement             String
+  industry_category             String
+  subcategory                   String
+  years_operation               Int
+  crew_supported_annually       Int
+  awards_recognitions           String[]
+  services_offered              String[]
+  specialization_area           String[]
+  regions_served                String[]
+  service_delivery_format       String[]
+  target_audience               String[]
+  languages                     String[]
+  qualifications_certifications String
+  accreditation                 String
+  partnerships_affiliations     String
+  createdAt                     DateTime @default(now())
+  updatedAt                     DateTime @updatedAt
+}
+
+
+model CriminalRecords {
+  id              String        @id @default(uuid()) @db.Uuid
+  party_id        String        @db.Uuid
+  issuing_country String
+  issue_date      DateTime      @db.Date
+  file_id         String        @db.Uuid
+  party           Parties       @relation(fields: [party_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  file            DocumentFiles @relation(fields: [file_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+}
+
+
+model DocumentFiles {
+  id                          String                        @id @default(uuid()) @db.Uuid
+  storage_key                 String
+  original_name               String
+  mime_type                   String
+  size_bytes                  BigInt
+  uploaded_by                 String                        @db.Uuid
+  uploaded_at                 DateTime
+  createdAt                   DateTime                      @default(now())
+  updatedAt                   DateTime                      @updatedAt
+  WellnessCredentialsExp      WellnessCredentialsExp[]
+  WellnessCourses             WellnessCourses[]
+  WealthCompliances           WealthCompliances[]
+  WealthPublications          WealthPublications[]
+  WealthArticles              WealthArticles[]
+  WealthCaseStudies           WealthCaseStudies[]
+  SubstanceTests              SubstanceTests[]
+  StcwCertificates            StcwCertificates[]
+  GeneralOperatorCertificates GeneralOperatorCertificates[]
+  Endorsements                Endorsements[]
+  StcwTrainings               StcwTrainings[]
+  EcdisTrainings              EcdisTrainings[]
+  AdditionalTrainings         AdditionalTrainings[]
+  AdditionalCertifications    AdditionalCertifications[]
+  KnowledgeTests              KnowledgeTests[]
+  AdditionalSkills            AdditionalSkills[]
+  Appraisals                  Appraisals[]
+  CriminalRecords             CriminalRecords[]
+  ProfessionalRefs            ProfessionalRefs[]
+  VesselLegalCerts            VesselLegalCerts[]
+  BoatLicenses                BoatLicenses[]
+  EngagementOpportunities     EngagementOpportunities[]
+  OrgResources                OrgResources[]
+  SeamanBook                  SeamanBook[]
+  Visas                       Visas[]
+  orgCompliance_hse           OrgCompliance[]               @relation("OrgCompliance_hse")
+  orgCompliance_safeguarding  OrgCompliance[]               @relation("OrgCompliance_safeguarding")
+  orgCompliance_data_research OrgCompliance[]               @relation("OrgCompliance_data_research")
+}
+
+
+model FoodPreferencesDropDown {
+    id              String            @id @default(uuid()) @db.Uuid
+    name            String
+    FoodPreferences FoodPreferences[]
+}
+
+model DietPreferencesDropDown {
+    id              String            @id @default(uuid()) @db.Uuid
+    name            String
+    DietPreferences DietPreferences[]
+}
+
+
+model EcdisTrainings {
+  id              String        @id @default(uuid()) @db.Uuid
+  party_id        String        @db.Uuid
+  training        String
+  training_center String
+  issuing_country String
+  number          String
+  issue_date      DateTime      @db.Date
+  expiry_date     DateTime      @db.Date
+  file_id         String        @db.Uuid
+  party           Parties?      @relation(fields: [party_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  file            DocumentFiles @relation(fields: [file_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+}
+
+
+model EducationRecords {
+  id          String   @id @default(uuid()) @db.Uuid
+  party_id    String   @db.Uuid
+  school      String
+  subject     String
+  country     String
+  city        String
+  degree      String
+  final_grade String
+  start_date  DateTime @db.Date
+  end_date    DateTime @db.Date
+  file_id     String   @db.Uuid
+  party       Parties? @relation(fields: [party_id], references: [id])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+
+model EmergencyContacts {
+  id                 String   @id @default(uuid()) @db.Uuid
+  party_id           String   @db.Uuid
+  contact_first_name String
+  contact_last_name  String
+  relationship       String
+  phone              String
+  email              String
+  party              Parties? @relation(fields: [party_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
+
+
+model Endorsements {
+  id                    String        @id @default(uuid()) @db.Uuid
+  party_id              String        @db.Uuid
+  not_issued_separately Boolean
+  type                  String
+  issuing_country       String
+  number                String
+  capacity              String
+  stcw_regulation       String
+  issue_date            DateTime      @db.Date
+  expiry_date           DateTime      @db.Date
+  file_id               String        @db.Uuid
+  party                 Parties       @relation(fields: [party_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  file                  DocumentFiles @relation(fields: [file_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  createdAt             DateTime      @default(now())
+  updatedAt             DateTime      @updatedAt
+}
+
+
+model EngagementAudiences {
+  slug      String   @id
+  label     String
+  active    Boolean
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+
+model EngagementOptionI18n {
+  option_id   String   @db.Uuid
+  locale      String   @id
+  label       String
+  description String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+
+model EngagementOptions {
+  id          String   @id @default(uuid()) @db.Uuid
+  template_id String   @db.Uuid
+  slug        String
+  sort_order  Int
+  is_active   Boolean
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+
+model EngagementPreferences {
+  party_id  String   @id @db.Uuid
+  question  String
+  answer    String
+  party     Parties  @relation(fields: [party_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+
+model EngagementTemplates {
+  id            String   @id @default(uuid()) @db.Uuid
+  audience_slug String
+  version       Int
+  title         String
+  description   String
+  is_active     Boolean
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+
+model FoodPreferences {
+  id           String   @id @default(uuid()) @db.Uuid
+  party_id     String   @db.Uuid
+  food_pref_id String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  food_pref FoodPreferencesDropDown @relation(fields: [food_pref_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  party     Parties                 @relation(fields: [party_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+}
+
+model DietPreferences {
+  id           String   @id @default(uuid()) @db.Uuid
+  party_id     String   @db.Uuid
+  diet_pref_id String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  party     Parties                 @relation(fields: [party_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  diet_pref DietPreferencesDropDown @relation(fields: [diet_pref_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+}
+
+
+model GeneralOperatorCertificates {
+  id                    String        @id @default(uuid()) @db.Uuid
+  party_id              String        @db.Uuid
+  not_issued_separately Boolean
+  issuing_country       String
+  number                String
+  capacity              String
+  stcw_regulation       String
+  issue_date            DateTime      @db.Date
+  expiry_date           DateTime      @db.Date
+  file_id               String        @db.Uuid
+  party                 Parties       @relation(fields: [party_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  file                  DocumentFiles @relation(fields: [file_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  createdAt             DateTime      @default(now())
+  updatedAt             DateTime      @updatedAt
+}
+
+
+model IdentityDocuments {
+  id              String   @id @default(uuid()) @db.Uuid
+  party_id        String   @db.Uuid
+  issuing_country String
+  document_type   String
+  number          String
+  issue_date      DateTime @db.Date
+  expiry_date     DateTime @db.Date
+  biometric       Boolean
+  file_id         String   @db.Uuid
+  party           Parties? @relation(fields: [party_id], references: [id])
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+
+model JobPreferences {
+  party_id                  String   @id @db.Uuid
+  current_rank              String
+  alternate_rank            String
+  preferred_vessel_type     String
+  alternate_vessel_type     String
+  availability              String
+  preferred_contract_type   String
+  preferred_vessel_activity String
+  preferred_flag_state      String
+  min_time_onboard          String
+  max_time_onboard          String
+  min_time_home             String
+  max_time_home             String
+  expected_daily_from       Decimal  @db.Decimal
+  expected_daily_to         Decimal  @db.Decimal
+  expected_monthly_from     Decimal  @db.Decimal
+  expected_monthly_to       Decimal  @db.Decimal
+  expected_voyage_from      Decimal  @db.Decimal
+  expected_voyage_to        Decimal  @db.Decimal
+  salary_currency           String
+  preferred_nav_area        String
+  area_exclusions           String[]
+  createdAt                 DateTime @default(now())
+  updatedAt                 DateTime @updatedAt
+  party                     Parties  @relation(fields: [party_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+}
+
+
+model KnowledgeTests {
+  id              String        @id @default(uuid()) @db.Uuid
+  party_id        String        @db.Uuid
+  capacity        String
+  level           String
+  training_center String
+  test_type       String
+  result          String
+  issuing_country String
+  number          String
+  stcw_regulation String
+  issue_date      DateTime      @db.Date
+  expiry_date     DateTime      @db.Date
+  file_id         String        @db.Uuid
+  party           Parties?      @relation(fields: [party_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  file            DocumentFiles @relation(fields: [file_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+}
+
+
+model Languages {
+  code      String   @id
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+
+enum EnumLanguagesSpokenLevel {
+  NATIVE
+  A1
+  A2
+  B1
+  B2
+  C1
+  C2
+}
+
+model LanguagesSpoken {
+  id        String                   @id @default(uuid()) @db.Uuid
+  party_id  String                   @db.Uuid
+  lang_code String
+  level     EnumLanguagesSpokenLevel
+  party     Parties?                 @relation(fields: [party_id], references: [id])
+  createdAt DateTime                 @default(now())
+  updatedAt DateTime                 @updatedAt
+}
+
+
+model Lifestyle {
+  party_id       String   @id @db.Uuid
+  smokes         Boolean
+  drinks_alcohol Boolean
+  uses_drugs     Boolean
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+
+model MarineWelfareProfiles {
+  org_id             String   @id @db.Uuid
+  mission_statement  String
+  industry_category  String
+  subcategory        String
+  focus_areas        String[]
+  programs_services  String[]
+  regions_activity   String[]
+  engagement_formats String[]
+  target_audience    String[]
+  languages          String[]
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
+
+
+model MedicalFitness {
+  id              String   @id @default(uuid()) @db.Uuid
+  party_id        String   @db.Uuid
+  type            String
+  number          String
+  issuing_country String
+  issuing_city    String
+  medical_center  String
+  issue_date      DateTime @db.Date
+  expiry_date     DateTime @db.Date
+  file_id         String   @db.Uuid
+  party           Parties? @relation(fields: [party_id], references: [id])
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+
+model Organizations {
+  party_id                 String                     @id @db.Uuid
+  party                    Parties                    @relation(fields: [party_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  legal_name               String
+  tagline                  String
+  description              String
+  year_established         Int
+  hq_country               String
+  logo_url                 String
+  cover_photo_url          String
+  EngagementOpportunities  EngagementOpportunities[]
+  SupplierProfiles         SupplierProfiles[]
+  InsuranceCertificates    InsuranceCertificates[]
+  Branches                 Branches[]
+  ClientTestimonials       ClientTestimonials[]
+  EducatorProfiles         EducatorProfiles[]
+  IndustryCertifications   IndustryCertifications[]
+  OpeningHours             OpeningHours[]
+  OrgCompliance            OrgCompliance[]
+  OrgImpact                OrgImpact[]
+  OrgResources             OrgResources[]
+  OrgServices              OrgServices[]
+  SupplierProducts         SupplierProducts[]
+  SupplierServices         SupplierServices[]
+  Testimonials             Testimonials[]
+  WealthProfiles           WealthProfiles[]
+  WellnessProfiles         WellnessProfiles[]
+  supplierProfilesId       String                     @db.Uuid
+  OrgAcceptedPaymentMethod OrgAcceptedPaymentMethod[]
+  createdAt                DateTime                   @default(now())
+  updatedAt                DateTime                   @updatedAt
+}
+
+enum EnumEngagementOpportunitiesAudience {
+  VOLUNTEER
+  DONATION
+  AWARENESS
+  ONBOARD_COLLABORATION
+  CORPORATE
+  CITIZEN_SCIENCE
+}
+
+model EngagementOpportunities {
+  id               String                              @id @default(uuid()) @db.Uuid
+  org_id           String                              @db.Uuid
+  audience         EnumEngagementOpportunitiesAudience
+  template_version Int
+  answer           Boolean
+  answer_text      String
+  file_id          String                              @db.Uuid
+  created_at       DateTime
+  updated_at       DateTime
+  org              Organizations?                      @relation(fields: [org_id], references: [party_id], onDelete: Cascade, onUpdate: Cascade)
+  file             DocumentFiles?                      @relation(fields: [file_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  createdAt        DateTime                            @default(now())
+  updatedAt        DateTime                            @updatedAt
+}
+
+model SupplierProfiles {
+  id           String        @id @default(uuid()) @db.Uuid
+  org_id       String        @unique @db.Uuid
+  organization Organizations @relation(fields: [org_id], references: [party_id], onDelete: Cascade, onUpdate: Cascade)
+
+  industry_category      String
+  subcategory            String
+  business_type          String
+  emergency_service_24_7 Boolean
+  brands_represented     String[]
+  vessel_types_served    String[]
+  typical_client_type    String
+  min_vessel_size        String
+  max_vessel_size        String
+
+  InsuranceCertificates  InsuranceCertificates[]
+  IndustryCertifications IndustryCertifications[]
+  createdAt              DateTime                 @default(now())
+  updatedAt              DateTime                 @updatedAt
+}
+
+model InsuranceCertificates {
+  id          String           @id @default(uuid()) @db.Uuid
+  supplier_id String           @db.Uuid
+  supplier    SupplierProfiles @relation(fields: [supplier_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+
+  policy_type                String
+  insurer_underwriter        String
+  broker                     String
+  policy_number              String
+  named_insured_legal_entity String
+  additional_insureds        String[]
+  coverage_territories       String[]
+  Organizations              Organizations? @relation(fields: [organizationsParty_id], references: [party_id], onDelete: Cascade, onUpdate: Cascade)
+  organizationsParty_id      String?        @db.Uuid
+  createdAt                  DateTime       @default(now())
+  updatedAt                  DateTime       @updatedAt
+}
+
+enum EnumIndustryCertificationsStatus {
+  VALID
+  EXPIRES_SOON
+  EXPIRED
+}
+
+model IndustryCertifications {
+  id                        String           @id @default(uuid()) @db.Uuid
+  supplier_id               String           @db.Uuid
+  supplier                  SupplierProfiles @relation(fields: [supplier_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  certification_name        String
+  issuing_authority         String
+  certification_level       String
+  issue_date                DateTime         @db.Date
+  expiration_date           DateTime         @db.Date
+  certification_id_number   String
+  upload_certification_file String
+  status                    EnumIndustryCertificationsStatus
+  Organizations             Organizations?   @relation(fields: [organizationsParty_id], references: [party_id], onDelete: Cascade, onUpdate: Cascade)
+  organizationsParty_id     String?          @db.Uuid
+  createdAt                 DateTime         @default(now())
+  updatedAt                 DateTime         @updatedAt
+}
+
+model Branches {
+  id            String         @id @default(uuid()) @db.Uuid
+  org_id        String         @db.Uuid
+  name          String
+  country       String
+  city          String
+  google_pin    String
+  contact_phone String
+  contact_email String
+  org           Organizations? @relation(fields: [org_id], references: [party_id], onDelete: Cascade, onUpdate: Cascade)
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+}
+
+model SupplierServices {
+  id        String         @id @default(uuid()) @db.Uuid
+  org_id    String         @db.Uuid
+  name      String
+  details   Json
+  org       Organizations? @relation(fields: [org_id], references: [party_id], onDelete: Cascade, onUpdate: Cascade)
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+}
+
+model SupplierProducts {
+  id        String         @id @default(uuid()) @db.Uuid
+  org_id    String         @db.Uuid
+  name      String
+  brand     String
+  details   Json
+  org       Organizations? @relation(fields: [org_id], references: [party_id], onDelete: Cascade, onUpdate: Cascade)
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+}
+
+model EducatorProfiles {
+  id                          String                        @id @default(uuid()) @db.Uuid
+  org_id                      String                        @db.Uuid
+  profile_type                String
+  institution_name            String
+  first_name                  String
+  last_name                   String
+  training_areas              String[]
+  certs_issuable              String[]
+  teaching_languages          String[]
+  learning_formats            String[]
+  regions_served              String[]
+  typical_client_type         String[]
+  vessel_types_served         String[]
+  min_group_size              Int
+  max_group_size              Int
+  years_experience_training   Int
+  instructor_qualifications   String[]
+  institution_accreditations  String[]
+  org                         Organizations?                @relation(fields: [org_id], references: [party_id], onDelete: Cascade, onUpdate: Cascade)
+  Courses                     Courses[]
+  EducatorPartnerAffiliations EducatorPartnerAffiliations[]
+  createdAt                   DateTime                      @default(now())
+  updatedAt                   DateTime                      @updatedAt
+}
+
+model EducatorPartnerAffiliations {
+  id          String            @id @default(uuid()) @db.Uuid
+  role        String
+  partner_url String
+  educator    EducatorProfiles? @relation(fields: [educator_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  educator_id String            @db.Uuid
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+}
+
+model Testimonials {
+  id        String        @id @default(uuid()) @db.Uuid
+  org_id    String        @db.Uuid
+  title     String
+  story     String
+  org       Organizations @relation(fields: [org_id], references: [party_id], onDelete: Cascade, onUpdate: Cascade)
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+}
+
+model ClientTestimonials {
+  id          String        @id @default(uuid()) @db.Uuid
+  org_id      String        @db.Uuid
+  client_name String
+  date        DateTime
+  story       String
+  rating      String
+  org         Organizations @relation(fields: [org_id], references: [party_id], onDelete: Cascade, onUpdate: Cascade)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+}
+
+model OpeningHours {
+  id          String        @id @default(uuid()) @db.Uuid
+  org_id      String        @db.Uuid
+  day_of_week String
+  opens_at    DateTime
+  closes_at   DateTime
+  org         Organizations @relation(fields: [org_id], references: [party_id], onDelete: Cascade, onUpdate: Cascade)
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+}
+
+model OrgServices {
+  id              String        @id @default(uuid()) @db.Uuid
+  org_id          String        @db.Uuid
+  name            String
+  category        String
+  delivery_format String
+  target_audience String
+  regions_served  String[]
+  vessel_types    String[]
+  details         Json
+  org             Organizations @relation(fields: [org_id], references: [party_id], onDelete: Cascade, onUpdate: Cascade)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+}
+
+model OrgAcceptedPaymentMethod {
+  org_id         String        @id @db.Uuid
+  payment_method String
+  org            Organizations @relation(fields: [org_id], references: [party_id], onDelete: Cascade, onUpdate: Cascade)
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+}
+
+model OrgImpact {
+  org_id          String        @id @db.Uuid
+  years_operation Int
+  annual_metrics  Json
+  awards          String[]
+  org             Organizations @relation(fields: [org_id], references: [party_id], onDelete: Cascade, onUpdate: Cascade)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+}
+
+enum EnumOrgResourcesKind {
+  IMAGE
+  VIDEO
+  DOCUMENT
+}
+
+model OrgResources {
+  id        String               @id @default(uuid()) @db.Uuid
+  org_id    String               @db.Uuid
+  title     String
+  kind      EnumOrgResourcesKind
+  file_id   String               @db.Uuid
+  url       String
+  org       Organizations        @relation(fields: [org_id], references: [party_id], onDelete: Cascade, onUpdate: Cascade)
+  file      DocumentFiles        @relation(fields: [file_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  createdAt DateTime             @default(now())
+  updatedAt DateTime             @updatedAt
+}
+
+model OrgCompliance {
+  org_id                String         @id @db.Uuid
+  hse_policies          String
+  safeguarding_policies String
+  data_research_notes   String
+  scientific_permits    String[]
+  hse_file_id           String         @db.Uuid
+  safeguarding_file_id  String         @db.Uuid
+  data_research_file_id String         @db.Uuid
+  org                   Organizations? @relation(fields: [org_id], references: [party_id], onDelete: Cascade, onUpdate: Cascade)
+
+  hse_file           DocumentFiles @relation("OrgCompliance_hse", fields: [hse_file_id], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  safeguarding_file  DocumentFiles @relation("OrgCompliance_safeguarding", fields: [safeguarding_file_id], references: [id], onDelete: Restrict, onUpdate: Cascade)
+  data_research_file DocumentFiles @relation("OrgCompliance_data_research", fields: [data_research_file_id], references: [id], onDelete: Restrict, onUpdate: Cascade)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+
+enum EnumPartiesPartyType {
+  PERSON
+  ORGANIZATION
+}
+
+model Parties {
+  id                          String                        @id @default(uuid()) @db.Uuid
+  party_type                  EnumPartiesPartyType
+  account_id                  String                        @db.Uuid
+  display_name                String
+  created_at                  DateTime
+  updated_at                  DateTime
+  account                     Accounts?                     @relation(fields: [account_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  Organizations               Organizations[]
+  Persons                     Persons[]
+  AdditionalCertifications    AdditionalCertifications[]
+  AdditionalSkills            AdditionalSkills[]
+  AdditionalTrainings         AdditionalTrainings[]
+  Allergies                   Allergies[]
+  Appraisals                  Appraisals[]
+  CriminalRecords             CriminalRecords[]
+  EcdisTrainings              EcdisTrainings[]
+  EducationRecords            EducationRecords[]
+  GeneralOperatorCertificates GeneralOperatorCertificates[]
+  IdentityDocuments           IdentityDocuments[]
+  KnowledgeTests              KnowledgeTests[]
+  SeamanBook                  SeamanBook[]
+  SubstanceTests              SubstanceTests[]
+  Vaccinations                Vaccinations[]
+  Visas                       Visas[]
+  BoatLicenses                BoatLicenses[]
+  PartyVessels                PartyVessels[]
+  SeagoingExperiences         SeagoingExperiences[]
+  Addresses                   Addresses[]
+  ContactMethods              ContactMethods[]
+  DietPreferences             DietPreferences[]
+  EmergencyContacts           EmergencyContacts[]
+  FoodPreferences             FoodPreferences[]
+  LanguagesSpoken             LanguagesSpoken[]
+  SocialLinks                 SocialLinks[]
+  Endorsements                Endorsements[]
+  MedicalFitness              MedicalFitness[]
+  StcwCertificates            StcwCertificates[]
+  StcwTrainings               StcwTrainings[]
+  EngagementPreferences       EngagementPreferences[]
+  YachtOwnerProfiles          YachtOwnerProfiles[]
+  JobPreferences              JobPreferences[]
+  CharterGuestProfiles        CharterGuestProfiles[]
+}
+
+
+enum EnumPartyVesselsRelation {
+  OWNER
+  PREVIOUS_OWNER
+  MANAGER
+}
+
+model PartyVessels {
+  id        String                   @id @default(uuid()) @db.Uuid
+  party_id  String                   @db.Uuid
+  vessel_id String                   @db.Uuid
+  relation  EnumPartyVesselsRelation
+  party     Parties?                 @relation(fields: [party_id], references: [id])
+  vessel    Vessels?                 @relation(fields: [vessel_id], references: [id])
+  createdAt DateTime                 @default(now())
+  updatedAt DateTime                 @updatedAt
+}
+
+
+model PersonProfessionalStatus {
+  party_id                 String   @id @db.Uuid
+  occupation               String
+  industry_background      String
+  primary_company_name     String
+  country_of_incorporation String
+  vat_tax_id               String
+  entity_linkedin          String
+  entity_website_url       String
+  createdAt                DateTime @default(now())
+  updatedAt                DateTime @updatedAt
+}
+
+
+enum EnumPersonsRole {
+  YACHT_OWNER
+  CAPTAIN
+  CREW
+  CHARTER_GUEST
+  YACHT_MANAGER
+}
+
+model Persons {
+  id                    String          @id @default(uuid()) @db.Uuid
+  party_id              String          @unique @db.Uuid
+  party                 Parties         @relation(fields: [party_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  first_name            String
+  middle_name           String
+  last_name             String
+  bio                   String
+  sex                   String
+  date_of_birth         DateTime        @db.Date
+  country_of_birth      String
+  city_of_birth         String
+  primary_nationality   String
+  secondary_nationality String
+  marital_status        String
+  number_of_children    Int
+  children_age_range    String
+  religion              String
+  profile_photo_url     String
+  cover_photo_url       String
+  current_location      String
+  home_address          String
+  role                  EnumPersonsRole
+  professional_refs     ProfessionalRefs[]
+  createdAt             DateTime        @default(now())
+  updatedAt             DateTime        @updatedAt
+}
+
+model ProfessionalRefs {
+  id        String        @id @default(uuid()) @db.Uuid
+  person_id  String        @db.Uuid
+  name      String
+  role      String
+  company   String
+  email     String
+  phone     String
+  file_id   String        @db.Uuid
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  person   Persons       @relation(fields: [person_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  file      DocumentFiles @relation(fields: [file_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+}
+
+
+
+
+model SeagoingExperiences {
+  id                       String   @id @default(uuid()) @db.Uuid
+  party_id                 String   @db.Uuid
+  vessel_id                String   @db.Uuid
+  imo_number               String
+  vessel_name              String
+  rank                     String
+  certificate_no           String
+  salary_monthly           Decimal  @db.Decimal
+  currency                 String
+  embark_date              DateTime @db.Date
+  disembark_date           DateTime @db.Date
+  net_seagoing_days        Int
+  ecdis                    Boolean
+  gearless                 Boolean
+  inert_gas_system         Boolean
+  pump_type                String
+  crew_manager             String
+  technical_manager        String
+  operator                 String
+  vessel_type              String
+  vessel_comm_spec         String
+  vessel_design_spec       String
+  year_of_build            Int
+  flag_state               String
+  class_society            String
+  grt                      Decimal  @db.Decimal
+  dwt                      Decimal  @db.Decimal
+  teu                      Int
+  main_engine_maker        String
+  main_engine_model        String
+  number_of_cars           Int
+  gas_capacity             Decimal  @db.Decimal
+  crane_swl                Decimal  @db.Decimal
+  crude_oil_washing        Boolean
+  bollard_pull             Decimal  @db.Decimal
+  passenger_capacity       Int
+  propeller_type           String
+  ballast_treatment_system String
+  ballast_mgmt_method      String
+  createdAt                DateTime @default(now())
+  updatedAt                DateTime @updatedAt
+  party                    Parties  @relation(fields: [party_id], references: [id])
+  vessel                   Vessels  @relation(fields: [vessel_id], references: [id])
+}
+
+
+model SeamanBook {
+  id             String        @id @default(uuid()) @db.Uuid
+  party_id       String        @db.Uuid
+  flag_state     String
+  number         String
+  issue_date     DateTime      @db.Date
+  has_expiration Boolean
+  expiry_date    DateTime      @db.Date
+  file_id        String        @db.Uuid
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  party          Parties       @relation(fields: [party_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  file           DocumentFiles @relation(fields: [file_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+}
+
+
+model SocialLinks {
+  id        String   @id @default(uuid()) @db.Uuid
+  party_id  String   @db.Uuid
+  platform  String
+  url       String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  party     Parties  @relation(fields: [party_id], references: [id])
+}
+
+
+model StcwCertificates {
+  id               String        @id @default(uuid()) @db.Uuid
+  party_id         String        @db.Uuid
+  certificate_type String
+  issuing_country  String
+  number           String
+  capacity         String
+  stcw_regulation  String
+  area_limitation  String
+  other_limitation String
+  issue_date       DateTime      @db.Date
+  expiry_date      DateTime      @db.Date
+  file_id          String        @db.Uuid
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+  party            Parties       @relation(fields: [party_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  file             DocumentFiles @relation(fields: [file_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+}
+
+
+model StcwTrainings {
+  id              String        @id @default(uuid()) @db.Uuid
+  party_id        String        @db.Uuid
+  training        String
+  issuing_country String
+  number          String
+  issue_date      DateTime      @db.Date
+  expiry_date     DateTime      @db.Date
+  file_id         String        @db.Uuid
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+  party           Parties?      @relation(fields: [party_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  file            DocumentFiles @relation(fields: [file_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+}
+
+
+enum EnumSubstanceTestsTestType {
+  ALCOHOL
+  DRUG
+}
+
+model SubstanceTests {
+  id              String                     @id @default(uuid()) @db.Uuid
+  party_id        String                     @db.Uuid
+  test_type       EnumSubstanceTestsTestType
+  taken           Boolean
+  number          String
+  issuing_country String
+  issuing_city    String
+  test_center     String
+  issue_date      DateTime                   @db.Date
+  expiry_date     DateTime                   @db.Date
+  file_id         String                     @db.Uuid
+  createdAt       DateTime                   @default(now())
+  updatedAt       DateTime                   @updatedAt
+  party           Parties                    @relation(fields: [party_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  file            DocumentFiles              @relation(fields: [file_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+}
+
+
+model Vaccinations {
+  id               String   @id @default(uuid()) @db.Uuid
+  party_id         String   @db.Uuid
+  vaccine_type     String
+  country          String
+  center           String
+  vaccination_date DateTime @db.Date
+  expiry_date      DateTime @db.Date
+  file_id          String   @db.Uuid
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+  party            Parties? @relation(fields: [party_id], references: [id])
+}
+
+
+model Vessels {
+  id            String @id @default(uuid()) @db.Uuid
+  name          String
+  builder       String
+  model         String
+  year_of_build Int
+  yacht_type    String
+  yacht_subtype String
+  flag_state    String
+  imo_number    String
+  mmsi_number   String
+
+  // Bind Specs
+  loa_m                       Decimal  @db.Decimal
+  beam_m                      Decimal  @db.Decimal
+  draft_m                     Decimal  @db.Decimal
+  gross_tonnage               Decimal  @db.Decimal
+  hull_material               String
+  superstructure_material     String
+  fuel_capacity_l             Int
+  water_capacity_l            Int
+  guest_cabins                Int
+  guest_wc                    Int
+  guest_cap_sleep             Int
+  guest_cap_cruise            Int
+  crew_cabins                 Int
+  crew_capacity               Int
+  crew_structure              Json
+  vesselDescriptionsVessel_id String   @db.Uuid
+  createdAt                   DateTime @default(now())
+  updatedAt                   DateTime @updatedAt
+
+  PartyVessels              PartyVessels[]
+  SeagoingExperiences       SeagoingExperiences[]
+  VesselCharterAvailability VesselCharterAvailability[]
+  VesselMedia               VesselMedia[]
+  VesselClassification      VesselClassification?
+  VesselRefitYears          VesselRefitYears[]
+  VesselEngines             VesselEngines[]
+  VesselGuestCabinsConfigs  VesselGuestCabinsConfigs[]
+  VesselCharterFinancials   VesselCharterFinancials[]
+  VesselLegalCerts          VesselLegalCerts[]
+  VesselEquipment           VesselEquipment[]
+  VesselDescriptions        VesselDescriptions[]
+}
+
+model VesselRefitYears {
+  id          String   @id @default(uuid()) @db.Uuid
+  vessel_id   String   @db.Uuid
+  vessel      Vessels  @relation(fields: [vessel_id], references: [id])
+  year        Int
+  description String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model VesselMedia {
+  id        String   @id @default(uuid()) @db.Uuid
+  vessel_id String   @db.Uuid
+  kind      String
+  file_id   String   @db.Uuid
+  title     String
+  vessel    Vessels? @relation(fields: [vessel_id], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model VesselLegalCerts {
+  vessel_id               String        @id @db.Uuid
+  commercial_registration Boolean
+  compliance_certificate  String
+  expiry_date             DateTime      @db.Date
+  file_id                 String        @db.Uuid
+  vessel                  Vessels       @relation(fields: [vessel_id], references: [id])
+  file                    DocumentFiles @relation(fields: [file_id], references: [id])
+  createdAt               DateTime      @default(now())
+  updatedAt               DateTime      @updatedAt
+}
+
+model VesselGuestCabinsConfigs {
+  id               String   @id @default(uuid()) @db.Uuid
+  vessel_id        String   @db.Uuid
+  vessel           Vessels  @relation(fields: [vessel_id], references: [id])
+  cabin_number     Int
+  cabin_type       String
+  bed_type         String
+  ensuite_bathroom Boolean
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+enum EquipmentCategory {
+  INTERIOR
+  EXTERIOR
+  TOYS
+  TENDERS
+  SAFETY
+  ACCESSIBILITY
+}
+
+model EquipmentTypes {
+  id       String            @id @default(uuid()) @db.Uuid
+  category EquipmentCategory
+  name     String
+
+  // Relations
+  VesselEquipment VesselEquipment[] @relation("EquipmentType")
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+}
+
+model VesselEquipment {
+  id                String    @id @default(uuid()) @db.Uuid
+  vessel_id         String    @db.Uuid
+  equipment_type_id String    @db.Uuid
+  details           Json?
+  installed_at      DateTime?
+  notes             String?
+
+  // Relations
+  equipmentType EquipmentTypes @relation("EquipmentType", fields: [equipment_type_id], references: [id])
+  Vessels       Vessels?       @relation(fields: [vesselsId], references: [id])
+  vesselsId     String?        @db.Uuid
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+}
+
+model VesselEngines {
+  id                String   @id @default(uuid()) @db.Uuid
+  vessel_id         String   @db.Uuid
+  vessel            Vessels  @relation(fields: [vessel_id], references: [id])
+  make              String
+  model             String
+  horse_power       String
+  cruising_speed_kn Decimal  @db.Decimal
+  max_speed_kn      Decimal  @db.Decimal
+  range_nm          Int
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+model VesselDescriptions {
+  vessel_id          String   @id @db.Uuid
+  vessel             Vessels? @relation(fields: [vessel_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  overview           String
+  highlights         String[]
+  sample_itineraries Json
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
+
+model VesselClassification {
+  vessel_id              String   @id @default(uuid()) @db.Uuid
+  vessel                 Vessels  @relation(fields: [vessel_id], references: [id])
+  yacht_classification   String
+  registry_port          String
+  classification_society String
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+}
+
+model VesselCharterFinancials {
+  id                 String   @id @default(uuid()) @db.Uuid
+  vessel_id          String   @db.Uuid
+  vessel             Vessels  @relation(fields: [vessel_id], references: [id])
+  base_rate          Decimal  @db.Decimal
+  high_season_weekly Decimal  @db.Decimal
+  low_season_weekly  Decimal  @db.Decimal
+  high_season_daily  Decimal  @db.Decimal
+  low_season_daily   Decimal  @db.Decimal
+  apa_percentage     Decimal  @db.Decimal
+  vat_status         String
+  currencies         String[]
+  payment_terms      String
+  delivery_fees_note String
+  discounts_note     String
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
+
+model VesselCharterAvailability {
+  id                String   @id @default(uuid()) @db.Uuid
+  vessel_id         String   @db.Uuid
+  charter_type      String
+  activity          String[]
+  operating_regions String[]
+  home_port         String
+  availability      Json
+  vessel            Vessels? @relation(fields: [vessel_id], references: [id])
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+
+model Visas {
+  id              String         @id @default(uuid()) @db.Uuid
+  party_id        String         @db.Uuid
+  issuing_country String
+  document_type   String
+  number          String
+  issue_date      DateTime       @db.Date
+  expiry_date     DateTime       @db.Date
+  file_id         String         @db.Uuid
+  createdAt       DateTime       @default(now())
+  updatedAt       DateTime       @updatedAt
+  party           Parties?       @relation(fields: [party_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  file            DocumentFiles? @relation(fields: [file_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+}
+
+
+model WealthProfiles {
+  id                        String         @id @default(uuid()) @db.Uuid
+  org_id                    String         @db.Uuid
+  profile_type              String
+  full_name                 String
+  industry_category         String
+  subcategory               String
+  regions_served            String[]
+  languages                 String[]
+  services_offered          String[]
+  portfolio_specializations String[]
+  specialization_areas      String[]
+  typical_client_type       String[]
+  service_delivery_format   String
+  regulatory_licenses       String
+  createdAt                 DateTime       @default(now())
+  updatedAt                 DateTime       @updatedAt
+  org                       Organizations? @relation(fields: [org_id], references: [party_id])
+}
+
+model WealthCompliances {
+  id             String        @id @db.Uuid
+  wealth_id      String        @db.Uuid
+  compliance_key String
+  value          String
+  file_id        String        @db.Uuid
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  file           DocumentFiles @relation(fields: [file_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+}
+
+model WealthPublications {
+  id        String        @id @db.Uuid
+  wealth_id String        @db.Uuid
+  title     String
+  file_id   String        @db.Uuid
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  file      DocumentFiles @relation(fields: [file_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+}
+
+model WealthArticles {
+  id        String        @id @db.Uuid
+  wealth_id String        @db.Uuid
+  title     String
+  file_id   String        @db.Uuid
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  file      DocumentFiles @relation(fields: [file_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+}
+
+model WealthCaseStudies {
+  id        String        @id @db.Uuid
+  wealth_id String        @db.Uuid
+  title     String
+  file_id   String        @db.Uuid
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  file      DocumentFiles @relation(fields: [file_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+}
+
+
+enum EnumWellnessProfilesProfileType {
+  INDIVIDUAL
+  CLINIC
+  ORGANIZATION
+}
+
+model WellnessProfiles {
+  id                            String                          @id @default(uuid()) @db.Uuid
+  org_id                        String                          @db.Uuid
+  profile_type                  EnumWellnessProfilesProfileType
+  first_name                    String
+  last_name                     String
+  specialization_area           String
+  industry_category             String
+  subcategory                   String
+  regions_served                String[]
+  languages                     String[]
+  services_offered              String[]
+  portfolio_specializations     String[]
+  specialization_areas          String[]
+  typical_client_type           String[]
+  years_experience              Int
+  qualifications_certifications String
+  accreditations                String
+  partnerships_affiliations     String
+  createdAt                     DateTime                        @default(now())
+  updatedAt                     DateTime                        @updatedAt
+  organization                  Organizations                   @relation(fields: [org_id], references: [party_id], onDelete: Cascade, onUpdate: Cascade)
+  WellnessCredentialsExp        WellnessCredentialsExp[]
+  WellnessCourses               WellnessCourses[]
+}
+
+enum EnumWellnessCredentialsExpComplianceKey {
+  CERTIFICATIONS
+  ACCREDITATION
+  YEARS_EXPERIENCE
+  PARTNERSHIPS_AFFILIATIONS
+}
+
+model WellnessCredentialsExp {
+  wellness_profile_id String                                  @id @db.Uuid
+  compliance_key      EnumWellnessCredentialsExpComplianceKey
+  value               String
+  file_id             String                                  @db.Uuid
+  createdAt           DateTime                                @default(now())
+  updatedAt           DateTime                                @updatedAt
+  wellness_profile    WellnessProfiles?                       @relation(fields: [wellness_profile_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  file                DocumentFiles                           @relation(fields: [file_id], references: [id])
+}
+
+enum EnumWellnessCoursesCourseType {
+  SERVICE_PROGRAM
+  INFORMATIONAL_ARTICLE
+}
+
+model WellnessCourses {
+  wellness_profile_id String                        @id @db.Uuid
+  title               String
+  file_id             String                        @db.Uuid
+  course_type         EnumWellnessCoursesCourseType
+  createdAt           DateTime                      @default(now())
+  updatedAt           DateTime                      @updatedAt
+  wellness_profile    WellnessProfiles              @relation(fields: [wellness_profile_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  file                DocumentFiles                 @relation(fields: [file_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+}
+
+
+model YachtOwnerProfiles {
+  party_id                     String   @id @db.Uuid
+  years_of_ownership           Int
+  yacht_club_affiliations      String[]
+  number_of_yachts             Int
+  vessel_types_owned           String[]
+  interested_in_chartering     String
+  interested_in_sustainability String
+  createdAt                    DateTime @default(now())
+  updatedAt                    DateTime @updatedAt
+
+  party Parties @relation(fields: [party_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+}

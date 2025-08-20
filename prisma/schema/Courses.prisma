@@ -1,0 +1,36 @@
+model Courses {
+  id                 String            @id @default(uuid()) @db.Uuid
+  educator_id        String            @db.Uuid
+  name               String
+  code               String
+  category           String
+  format             String
+  languages          String[]
+  price              Decimal           @db.Decimal
+  tax                Decimal           @db.Decimal
+  duration           String
+  start_date         DateTime
+  end_date           DateTime
+  capacity           Int
+  description        String
+  prerequisites      String
+  includes           String[]
+  excludes           String[]
+  certs_issued       String[]
+  cancel_name        String
+  cancel_description String
+  educator           EducatorProfiles? @relation(fields: [educator_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  CourseMedia        CourseMedia[]
+  createdAt          DateTime          @default(now())
+  updatedAt          DateTime          @updatedAt
+}
+
+model CourseMedia {
+  id        String   @id @default(uuid()) @db.Uuid
+  course_id String   @db.Uuid
+  kind      String
+  file_id   String   @db.Uuid
+  course    Courses  @relation(fields: [course_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}

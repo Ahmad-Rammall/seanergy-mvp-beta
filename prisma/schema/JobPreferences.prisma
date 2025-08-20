@@ -1,0 +1,27 @@
+model JobPreferences {
+  party_id                  String   @id @db.Uuid
+  current_rank              String
+  alternate_rank            String
+  preferred_vessel_type     String
+  alternate_vessel_type     String
+  availability              String
+  preferred_contract_type   String
+  preferred_vessel_activity String
+  preferred_flag_state      String
+  min_time_onboard          String
+  max_time_onboard          String
+  min_time_home             String
+  max_time_home             String
+  expected_daily_from       Decimal  @db.Decimal
+  expected_daily_to         Decimal  @db.Decimal
+  expected_monthly_from     Decimal  @db.Decimal
+  expected_monthly_to       Decimal  @db.Decimal
+  expected_voyage_from      Decimal  @db.Decimal
+  expected_voyage_to        Decimal  @db.Decimal
+  salary_currency           String
+  preferred_nav_area        String
+  area_exclusions           String[]
+  createdAt                 DateTime @default(now())
+  updatedAt                 DateTime @updatedAt
+  party                     Parties  @relation(fields: [party_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+}

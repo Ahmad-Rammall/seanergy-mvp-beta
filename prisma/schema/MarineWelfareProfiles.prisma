@@ -1,0 +1,14 @@
+model MarineWelfareProfiles {
+  org_id             String   @id @db.Uuid
+  mission_statement  String
+  industry_category  String
+  subcategory        String
+  focus_areas        String[]
+  programs_services  String[]
+  regions_activity   String[]
+  engagement_formats String[]
+  target_audience    String[]
+  languages          String[]
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}

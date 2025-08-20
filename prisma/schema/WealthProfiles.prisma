@@ -1,0 +1,60 @@
+model WealthProfiles {
+  id                        String         @id @default(uuid()) @db.Uuid
+  org_id                    String         @db.Uuid
+  profile_type              String
+  full_name                 String
+  industry_category         String
+  subcategory               String
+  regions_served            String[]
+  languages                 String[]
+  services_offered          String[]
+  portfolio_specializations String[]
+  specialization_areas      String[]
+  typical_client_type       String[]
+  service_delivery_format   String
+  regulatory_licenses       String
+  createdAt                 DateTime       @default(now())
+  updatedAt                 DateTime       @updatedAt
+  org                       Organizations? @relation(fields: [org_id], references: [party_id])
+}
+
+model WealthCompliances {
+  id             String        @id @db.Uuid
+  wealth_id      String        @db.Uuid
+  compliance_key String
+  value          String
+  file_id        String        @db.Uuid
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+  file           DocumentFiles @relation(fields: [file_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+}
+
+model WealthPublications {
+  id        String        @id @db.Uuid
+  wealth_id String        @db.Uuid
+  title     String
+  file_id   String        @db.Uuid
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  file      DocumentFiles @relation(fields: [file_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+}
+
+model WealthArticles {
+  id        String        @id @db.Uuid
+  wealth_id String        @db.Uuid
+  title     String
+  file_id   String        @db.Uuid
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  file      DocumentFiles @relation(fields: [file_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+}
+
+model WealthCaseStudies {
+  id        String        @id @db.Uuid
+  wealth_id String        @db.Uuid
+  title     String
+  file_id   String        @db.Uuid
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+  file      DocumentFiles @relation(fields: [file_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+}

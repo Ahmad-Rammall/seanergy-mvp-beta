@@ -1,0 +1,20 @@
+model CrewWelfareProfiles {
+  org_id                        String   @id @db.Uuid
+  mission_statement             String
+  industry_category             String
+  subcategory                   String
+  years_operation               Int
+  crew_supported_annually       Int
+  awards_recognitions           String[]
+  services_offered              String[]
+  specialization_area           String[]
+  regions_served                String[]
+  service_delivery_format       String[]
+  target_audience               String[]
+  languages                     String[]
+  qualifications_certifications String
+  accreditation                 String
+  partnerships_affiliations     String
+  createdAt                     DateTime @default(now())
+  updatedAt                     DateTime @updatedAt
+}

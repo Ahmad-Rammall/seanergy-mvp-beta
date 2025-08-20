@@ -1,0 +1,12 @@
+model PersonProfessionalStatus {
+  party_id                 String   @id @db.Uuid
+  occupation               String
+  industry_background      String
+  primary_company_name     String
+  country_of_incorporation String
+  vat_tax_id               String
+  entity_linkedin          String
+  entity_website_url       String
+  createdAt                DateTime @default(now())
+  updatedAt                DateTime @updatedAt
+}

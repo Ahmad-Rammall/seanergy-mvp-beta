@@ -1,0 +1,16 @@
+enum EnumPartyVesselsRelation {
+  OWNER
+  PREVIOUS_OWNER
+  MANAGER
+}
+
+model PartyVessels {
+  id        String                   @id @default(uuid()) @db.Uuid
+  party_id  String                   @db.Uuid
+  vessel_id String                   @db.Uuid
+  relation  EnumPartyVesselsRelation
+  party     Parties?                 @relation(fields: [party_id], references: [id])
+  vessel    Vessels?                 @relation(fields: [vessel_id], references: [id])
+  createdAt DateTime                 @default(now())
+  updatedAt DateTime                 @updatedAt
+}

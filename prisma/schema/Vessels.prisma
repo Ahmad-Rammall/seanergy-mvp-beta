@@ -1,0 +1,192 @@
+model Vessels {
+  id            String @id @default(uuid()) @db.Uuid
+  name          String
+  builder       String
+  model         String
+  year_of_build Int
+  yacht_type    String
+  yacht_subtype String
+  flag_state    String
+  imo_number    String
+  mmsi_number   String
+
+  // Bind Specs
+  loa_m                       Decimal  @db.Decimal
+  beam_m                      Decimal  @db.Decimal
+  draft_m                     Decimal  @db.Decimal
+  gross_tonnage               Decimal  @db.Decimal
+  hull_material               String
+  superstructure_material     String
+  fuel_capacity_l             Int
+  water_capacity_l            Int
+  guest_cabins                Int
+  guest_wc                    Int
+  guest_cap_sleep             Int
+  guest_cap_cruise            Int
+  crew_cabins                 Int
+  crew_capacity               Int
+  crew_structure              Json
+  vesselDescriptionsVessel_id String   @db.Uuid
+  createdAt                   DateTime @default(now())
+  updatedAt                   DateTime @updatedAt
+
+  PartyVessels              PartyVessels[]
+  SeagoingExperiences       SeagoingExperiences[]
+  VesselCharterAvailability VesselCharterAvailability[]
+  VesselMedia               VesselMedia[]
+  VesselClassification      VesselClassification?
+  VesselRefitYears          VesselRefitYears[]
+  VesselEngines             VesselEngines[]
+  VesselGuestCabinsConfigs  VesselGuestCabinsConfigs[]
+  VesselCharterFinancials   VesselCharterFinancials[]
+  VesselLegalCerts          VesselLegalCerts[]
+  VesselEquipment           VesselEquipment[]
+  VesselDescriptions        VesselDescriptions[]
+}
+
+model VesselRefitYears {
+  id          String   @id @default(uuid()) @db.Uuid
+  vessel_id   String   @db.Uuid
+  vessel      Vessels  @relation(fields: [vessel_id], references: [id])
+  year        Int
+  description String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model VesselMedia {
+  id        String   @id @default(uuid()) @db.Uuid
+  vessel_id String   @db.Uuid
+  kind      String
+  file_id   String   @db.Uuid
+  title     String
+  vessel    Vessels? @relation(fields: [vessel_id], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model VesselLegalCerts {
+  vessel_id               String        @id @db.Uuid
+  commercial_registration Boolean
+  compliance_certificate  String
+  expiry_date             DateTime      @db.Date
+  file_id                 String        @db.Uuid
+  vessel                  Vessels       @relation(fields: [vessel_id], references: [id])
+  file                    DocumentFiles @relation(fields: [file_id], references: [id])
+  createdAt               DateTime      @default(now())
+  updatedAt               DateTime      @updatedAt
+}
+
+model VesselGuestCabinsConfigs {
+  id               String   @id @default(uuid()) @db.Uuid
+  vessel_id        String   @db.Uuid
+  vessel           Vessels  @relation(fields: [vessel_id], references: [id])
+  cabin_number     Int
+  cabin_type       String
+  bed_type         String
+  ensuite_bathroom Boolean
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+enum EquipmentCategory {
+  INTERIOR
+  EXTERIOR
+  TOYS
+  TENDERS
+  SAFETY
+  ACCESSIBILITY
+}
+
+model EquipmentTypes {
+  id       String            @id @default(uuid()) @db.Uuid
+  category EquipmentCategory
+  name     String
+
+  // Relations
+  VesselEquipment VesselEquipment[] @relation("EquipmentType")
+  createdAt       DateTime          @default(now())
+  updatedAt       DateTime          @updatedAt
+}
+
+model VesselEquipment {
+  id                String    @id @default(uuid()) @db.Uuid
+  vessel_id         String    @db.Uuid
+  equipment_type_id String    @db.Uuid
+  details           Json?
+  installed_at      DateTime?
+  notes             String?
+
+  // Relations
+  equipmentType EquipmentTypes @relation("EquipmentType", fields: [equipment_type_id], references: [id])
+  Vessels       Vessels?       @relation(fields: [vesselsId], references: [id])
+  vesselsId     String?        @db.Uuid
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+}
+
+model VesselEngines {
+  id                String   @id @default(uuid()) @db.Uuid
+  vessel_id         String   @db.Uuid
+  vessel            Vessels  @relation(fields: [vessel_id], references: [id])
+  make              String
+  model             String
+  horse_power       String
+  cruising_speed_kn Decimal  @db.Decimal
+  max_speed_kn      Decimal  @db.Decimal
+  range_nm          Int
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+model VesselDescriptions {
+  vessel_id          String   @id @db.Uuid
+  vessel             Vessels? @relation(fields: [vessel_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  overview           String
+  highlights         String[]
+  sample_itineraries Json
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
+
+model VesselClassification {
+  vessel_id              String   @id @default(uuid()) @db.Uuid
+  vessel                 Vessels  @relation(fields: [vessel_id], references: [id])
+  yacht_classification   String
+  registry_port          String
+  classification_society String
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+}
+
+model VesselCharterFinancials {
+  id                 String   @id @default(uuid()) @db.Uuid
+  vessel_id          String   @db.Uuid
+  vessel             Vessels  @relation(fields: [vessel_id], references: [id])
+  base_rate          Decimal  @db.Decimal
+  high_season_weekly Decimal  @db.Decimal
+  low_season_weekly  Decimal  @db.Decimal
+  high_season_daily  Decimal  @db.Decimal
+  low_season_daily   Decimal  @db.Decimal
+  apa_percentage     Decimal  @db.Decimal
+  vat_status         String
+  currencies         String[]
+  payment_terms      String
+  delivery_fees_note String
+  discounts_note     String
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+}
+
+model VesselCharterAvailability {
+  id                String   @id @default(uuid()) @db.Uuid
+  vessel_id         String   @db.Uuid
+  charter_type      String
+  activity          String[]
+  operating_regions String[]
+  home_port         String
+  availability      Json
+  vessel            Vessels? @relation(fields: [vessel_id], references: [id])
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}

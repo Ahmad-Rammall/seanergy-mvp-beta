@@ -1,0 +1,39 @@
+model DocumentFiles {
+  id                          String                        @id @default(uuid()) @db.Uuid
+  storage_key                 String
+  original_name               String
+  mime_type                   String
+  size_bytes                  BigInt
+  uploaded_by                 String                        @db.Uuid
+  uploaded_at                 DateTime
+  createdAt                   DateTime                      @default(now())
+  updatedAt                   DateTime                      @updatedAt
+  WellnessCredentialsExp      WellnessCredentialsExp[]
+  WellnessCourses             WellnessCourses[]
+  WealthCompliances           WealthCompliances[]
+  WealthPublications          WealthPublications[]
+  WealthArticles              WealthArticles[]
+  WealthCaseStudies           WealthCaseStudies[]
+  SubstanceTests              SubstanceTests[]
+  StcwCertificates            StcwCertificates[]
+  GeneralOperatorCertificates GeneralOperatorCertificates[]
+  Endorsements                Endorsements[]
+  StcwTrainings               StcwTrainings[]
+  EcdisTrainings              EcdisTrainings[]
+  AdditionalTrainings         AdditionalTrainings[]
+  AdditionalCertifications    AdditionalCertifications[]
+  KnowledgeTests              KnowledgeTests[]
+  AdditionalSkills            AdditionalSkills[]
+  Appraisals                  Appraisals[]
+  CriminalRecords             CriminalRecords[]
+  ProfessionalRefs            ProfessionalRefs[]
+  VesselLegalCerts            VesselLegalCerts[]
+  BoatLicenses                BoatLicenses[]
+  EngagementOpportunities     EngagementOpportunities[]
+  OrgResources                OrgResources[]
+  SeamanBook                  SeamanBook[]
+  Visas                       Visas[]
+  orgCompliance_hse           OrgCompliance[]               @relation("OrgCompliance_hse")
+  orgCompliance_safeguarding  OrgCompliance[]               @relation("OrgCompliance_safeguarding")
+  orgCompliance_data_research OrgCompliance[]               @relation("OrgCompliance_data_research")
+}

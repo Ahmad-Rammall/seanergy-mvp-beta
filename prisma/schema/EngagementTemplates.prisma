@@ -1,0 +1,10 @@
+model EngagementTemplates {
+  id            String   @id @default(uuid()) @db.Uuid
+  audience_slug String
+  version       Int
+  title         String
+  description   String
+  is_active     Boolean
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}

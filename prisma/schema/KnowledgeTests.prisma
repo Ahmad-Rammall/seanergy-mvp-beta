@@ -1,0 +1,19 @@
+model KnowledgeTests {
+  id              String        @id @default(uuid()) @db.Uuid
+  party_id        String        @db.Uuid
+  capacity        String
+  level           String
+  training_center String
+  test_type       String
+  result          String
+  issuing_country String
+  number          String
+  stcw_regulation String
+  issue_date      DateTime      @db.Date
+  expiry_date     DateTime      @db.Date
+  file_id         String        @db.Uuid
+  party           Parties?      @relation(fields: [party_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  file            DocumentFiles @relation(fields: [file_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+}

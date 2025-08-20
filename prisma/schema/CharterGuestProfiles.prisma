@@ -1,0 +1,39 @@
+model CharterGuestProfiles {
+  party_id                 String   @id @default(uuid()) @db.Uuid
+  party                    Parties? @relation(fields: [party_id], references: [id])
+  previous_charters_count  Int
+  previous_destinations    String[]
+  boating_experience_level String
+  operated_vessel_before   Boolean
+  licenses_held            String[]
+  comfort_level_at_sea     String
+  chartered_before         Boolean
+  nb_previous_charters     Int
+  Onboard                  String
+  preferred_charter_style  String[]
+  privacy_social_balance   String
+  entertainment_focus      String[]
+  Accommodation            String
+  cabin_preference         String
+  bed_type_preference      String
+  ensuite_bathrooms        Boolean
+  deck_preferences         String
+  Water                    String
+  water_sports_toys        String[]
+  Culinary                 String
+  cuisine_types            String[]
+  dietary_accommodations   String[]
+  dining_style             String[]
+  alcohol_preferences      String[]
+  Wellness                 String
+  spa_treatments           Boolean
+  yoga_pilates_instructor  Boolean
+  personal_trainer         Boolean
+  wellness_retreat_style   Boolean
+  Accessibility            String
+  accessibility_needs      String[]
+  Amenities                String
+  amenities                String[]
+  createdAt                DateTime @default(now())
+  updatedAt                DateTime @updatedAt
+}

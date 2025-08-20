@@ -1,0 +1,8 @@
+model EngagementOptionI18n {
+  option_id   String   @db.Uuid
+  locale      String   @id
+  label       String
+  description String
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}

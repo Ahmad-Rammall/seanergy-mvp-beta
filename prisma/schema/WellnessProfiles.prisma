@@ -1,0 +1,65 @@
+enum EnumWellnessProfilesProfileType {
+  INDIVIDUAL
+  CLINIC
+  ORGANIZATION
+}
+
+model WellnessProfiles {
+  id                            String                          @id @default(uuid()) @db.Uuid
+  org_id                        String                          @db.Uuid
+  profile_type                  EnumWellnessProfilesProfileType
+  first_name                    String
+  last_name                     String
+  specialization_area           String
+  industry_category             String
+  subcategory                   String
+  regions_served                String[]
+  languages                     String[]
+  services_offered              String[]
+  portfolio_specializations     String[]
+  specialization_areas          String[]
+  typical_client_type           String[]
+  years_experience              Int
+  qualifications_certifications String
+  accreditations                String
+  partnerships_affiliations     String
+  createdAt                     DateTime                        @default(now())
+  updatedAt                     DateTime                        @updatedAt
+  organization                  Organizations                   @relation(fields: [org_id], references: [party_id], onDelete: Cascade, onUpdate: Cascade)
+  WellnessCredentialsExp        WellnessCredentialsExp[]
+  WellnessCourses               WellnessCourses[]
+}
+
+enum EnumWellnessCredentialsExpComplianceKey {
+  CERTIFICATIONS
+  ACCREDITATION
+  YEARS_EXPERIENCE
+  PARTNERSHIPS_AFFILIATIONS
+}
+
+model WellnessCredentialsExp {
+  wellness_profile_id String                                  @id @db.Uuid
+  compliance_key      EnumWellnessCredentialsExpComplianceKey
+  value               String
+  file_id             String                                  @db.Uuid
+  createdAt           DateTime                                @default(now())
+  updatedAt           DateTime                                @updatedAt
+  wellness_profile    WellnessProfiles?                       @relation(fields: [wellness_profile_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  file                DocumentFiles                           @relation(fields: [file_id], references: [id])
+}
+
+enum EnumWellnessCoursesCourseType {
+  SERVICE_PROGRAM
+  INFORMATIONAL_ARTICLE
+}
+
+model WellnessCourses {
+  wellness_profile_id String                        @id @db.Uuid
+  title               String
+  file_id             String                        @db.Uuid
+  course_type         EnumWellnessCoursesCourseType
+  createdAt           DateTime                      @default(now())
+  updatedAt           DateTime                      @updatedAt
+  wellness_profile    WellnessProfiles              @relation(fields: [wellness_profile_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  file                DocumentFiles                 @relation(fields: [file_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+}

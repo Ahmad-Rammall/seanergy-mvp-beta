@@ -1,0 +1,13 @@
+model YachtOwnerProfiles {
+  party_id                     String   @id @db.Uuid
+  years_of_ownership           Int
+  yacht_club_affiliations      String[]
+  number_of_yachts             Int
+  vessel_types_owned           String[]
+  interested_in_chartering     String
+  interested_in_sustainability String
+  createdAt                    DateTime @default(now())
+  updatedAt                    DateTime @updatedAt
+
+  party Parties @relation(fields: [party_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+}

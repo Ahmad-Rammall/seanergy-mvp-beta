@@ -1,0 +1,49 @@
+enum EnumPartiesPartyType {
+  PERSON
+  ORGANIZATION
+}
+
+model Parties {
+  id                          String                        @id @default(uuid()) @db.Uuid
+  party_type                  EnumPartiesPartyType
+  account_id                  String                        @db.Uuid
+  display_name                String
+  created_at                  DateTime
+  updated_at                  DateTime
+  account                     Accounts?                     @relation(fields: [account_id], references: [id], onDelete: Cascade, onUpdate: Cascade)
+  Organizations               Organizations[]
+  Persons                     Persons[]
+  AdditionalCertifications    AdditionalCertifications[]
+  AdditionalSkills            AdditionalSkills[]
+  AdditionalTrainings         AdditionalTrainings[]
+  Allergies                   Allergies[]
+  Appraisals                  Appraisals[]
+  CriminalRecords             CriminalRecords[]
+  EcdisTrainings              EcdisTrainings[]
+  EducationRecords            EducationRecords[]
+  GeneralOperatorCertificates GeneralOperatorCertificates[]
+  IdentityDocuments           IdentityDocuments[]
+  KnowledgeTests              KnowledgeTests[]
+  SeamanBook                  SeamanBook[]
+  SubstanceTests              SubstanceTests[]
+  Vaccinations                Vaccinations[]
+  Visas                       Visas[]
+  BoatLicenses                BoatLicenses[]
+  PartyVessels                PartyVessels[]
+  SeagoingExperiences         SeagoingExperiences[]
+  Addresses                   Addresses[]
+  ContactMethods              ContactMethods[]
+  DietPreferences             DietPreferences[]
+  EmergencyContacts           EmergencyContacts[]
+  FoodPreferences             FoodPreferences[]
+  LanguagesSpoken             LanguagesSpoken[]
+  SocialLinks                 SocialLinks[]
+  Endorsements                Endorsements[]
+  MedicalFitness              MedicalFitness[]
+  StcwCertificates            StcwCertificates[]
+  StcwTrainings               StcwTrainings[]
+  EngagementPreferences       EngagementPreferences[]
+  YachtOwnerProfiles          YachtOwnerProfiles[]
+  JobPreferences              JobPreferences[]
+  CharterGuestProfiles        CharterGuestProfiles[]
+}
